@@ -9,7 +9,7 @@ from sqlalchemy import (
 )
 
 BASE = pathlib.Path(__file__).resolve().parent
-SOURCE_DB = BASE / "building.db"
+SOURCE_DB = BASE / "building_predeploy_export.db"
 
 if not SOURCE_DB.exists():
     print("ERROR: building.db not found!")
