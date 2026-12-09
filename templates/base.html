@@ -1,32 +1,154 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building Management</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Zamzam Karim Tower | Record Management System</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
 <body>
 {% if session.uid %}
 <div class="app-shell">
+
  <aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">⌂</span><span><b>Building</b><small>MANAGEMENT PORTAL</small></span></a>
+
+  <a class="brand" href="/">
+   <span class="brand-mark">⌂</span>
+   <span>
+    <b>Zamzam Karim Tower</b>
+    <small>RECORD MANAGEMENT SYSTEM</small>
+   </span>
+  </a>
+
   <div class="nav-caption">WORKSPACE</div>
+
   <nav class="side-nav">
-   <a class="nav-link {% if request.path=='/' %}active{% endif %}" href="/"><span class="nav-icon">▦</span>Dashboard</a>
-   {% if session.username=='ovi' %}<a class="nav-link {% if request.path=='/admin' %}active{% endif %}" href="/admin"><span class="nav-icon">⌂</span>Flat & Owner Setup</a>{% endif %}
-   {% if current_user_role in ['admin','landlord'] %}<a class="nav-link {% if request.path=='/tenants' %}active{% endif %}" href="/tenants"><span class="nav-icon">♙</span>Tenant Management</a>{% endif %}
-   <a class="nav-link {% if request.path=='/notices' %}active{% endif %}" href="/notices"><span class="nav-icon">▤</span>Notice Board</a>
-   <a class="nav-link {% if request.path=='/service-charge' %}active{% endif %}" href="/service-charge"><span class="nav-icon">৳</span>Service Charge</a>
-   {% if current_user_role!='tenant' %}<a class="nav-link {% if request.path=='/finances' %}active{% endif %}" href="/finances"><span class="nav-icon">↗</span>Income & Expenses</a>{% endif %}
-   <a class="nav-link {% if request.path=='/complaints' %}active{% endif %}" href="/complaints"><span class="nav-icon">◉</span>Complaints & Issues</a>
+
+   <a class="nav-link {% if request.path=='/' %}active{% endif %}" href="/">
+    <span class="nav-icon">▦</span>Dashboard
+   </a>
+
+   {% if session.username=='ovi' %}
+   <a class="nav-link {% if request.path=='/admin' %}active{% endif %}" href="/admin">
+    <span class="nav-icon">⌂</span>Flat & Owner Setup
+   </a>
+   {% endif %}
+
+   {% if current_user_role in ['admin','landlord'] %}
+   <a class="nav-link {% if request.path=='/tenants' %}active{% endif %}" href="/tenants">
+    <span class="nav-icon">♙</span>Tenant Management
+   </a>
+   {% endif %}
+
+   <a class="nav-link {% if request.path=='/notices' %}active{% endif %}" href="/notices">
+    <span class="nav-icon">▤</span>Notice Board
+   </a>
+
+   <a class="nav-link {% if request.path=='/service-charge' %}active{% endif %}" href="/service-charge">
+    <span class="nav-icon">৳</span>Service Charge
+   </a>
+
+   {% if current_user_role!='tenant' %}
+   <a class="nav-link {% if request.path=='/finances' %}active{% endif %}" href="/finances">
+    <span class="nav-icon">↗</span>Income & Expenses
+   </a>
+   {% endif %}
+
+   <a class="nav-link {% if request.path=='/complaints' %}active{% endif %}" href="/complaints">
+    <span class="nav-icon">◉</span>Complaints & Issues
+   </a>
+
   </nav>
-  <div class="sidebar-bottom"><div class="profile-chip"><div class="avatar">{{ session.username[:1]|upper }}</div><div class="profile-text"><b>{{ session.display_name or session.username }}</b><small>{{ current_user_role|title }}</small></div></div><a class="nav-link account-link" href="/account/password"><span class="nav-icon">⚙</span>Account & Password</a><form method="post" action="{{url_for('logout')}}"><button class="logout-button" type="submit"><span>↪</span> Sign out</button></form></div>
+
+  <div class="sidebar-bottom">
+
+   <div class="profile-chip">
+    <div class="avatar">{{ session.username[:1]|upper }}</div>
+    <div class="profile-text">
+     <b>{{ session.display_name or session.username }}</b>
+     <small>{{ current_user_role|title }}</small>
+    </div>
+   </div>
+
+   <a class="nav-link account-link" href="/account/password">
+    <span class="nav-icon">⚙</span>Account & Password
+   </a>
+
+   <form method="post" action="{{url_for('logout')}}">
+    <button class="logout-button" type="submit">
+     <span>↪</span> Sign out
+    </button>
+   </form>
+
+  </div>
  </aside>
- <div class="main-area"><header class="topbar"><div><span class="eyebrow">BUILDING MANAGEMENT</span><b>{{ page_title or 'Management Dashboard' }}</b></div><div class="topbar-right"><span class="online-dot"></span><span>Secure session</span><a href="/account/password">My account</a></div></header>
- <main>{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}
+
+ <div class="main-area">
+
+  <header class="topbar">
+   <div>
+    <span class="eyebrow">ZAMZAM KARIM TOWER</span>
+    <b>{{ page_title or 'Record Management System' }}</b>
+   </div>
+
+   <div class="topbar-right">
+    <span class="online-dot"></span>
+    <span>Secure session</span>
+    <a href="/account/password">My account</a>
+   </div>
+  </header>
+
+  <main>
+   {% for cat,msg in get_flashed_messages(with_categories=true) %}
+   <div class="flash {{cat}}">{{msg}}</div>
+   {% endfor %}
+
 {% else %}
-<div class="auth-page"><div class="auth-brand"><span class="brand-mark">⌂</span><span><b>Building Management</b><small>RESIDENT & OWNER PORTAL</small></span></div>{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}
+
+<div class="auth-page">
+
+ <div class="auth-brand">
+  <span class="brand-mark">⌂</span>
+  <span>
+   <b>Zamzam Karim Tower</b>
+   <small>RECORD MANAGEMENT SYSTEM</small>
+  </span>
+ </div>
+
+ {% for cat,msg in get_flashed_messages(with_categories=true) %}
+ <div class="flash {{cat}}">{{msg}}</div>
+ {% endfor %}
+
 {% endif %}
+
 {% block content %}{% endblock %}
+
 {% if session.uid %}
- </main><footer>Building Management System <span>·</span> Secure role-based access</footer></div>
+
+ </main>
+
+ <footer>
+  Zamzam Karim Tower · Record Management System
+  <span>·</span>
+  Developed by Kamrul Hasan Ovi
+ </footer>
+
+ </div>
 </div>
+
 {% else %}
-<footer>Building Management System · Secure role-based access</footer></div>
+
+<footer>
+ Zamzam Karim Tower · Record Management System
+ <span>·</span>
+ Developed by Kamrul Hasan Ovi
+</footer>
+
+</div>
+
 {% endif %}
-</body></html>
+
+</body>
+</html>
