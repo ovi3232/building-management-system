@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.db
+*.backup
+__pycache__/
+.venv/
+venv/
+
+*.pre-deployment-backup
