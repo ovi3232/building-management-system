@@ -1,1 +1,58 @@
-{% extends 'base.html' %}{% block content %}<section class="auth"><div class="auth-icon">⌂</div><span class="eyebrow">WELCOME BACK</span><h1>Sign in to your account</h1><p class="muted">Use the temporary credentials provided by building management, then create your private password.</p><form method="post"><label>Username<input name="username" autocomplete="username" required autofocus></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in <span>→</span></button></form><a href="/forgot-password">Forgot password?</a><p class="auth-note">Your password is securely hashed. Administrators cannot view your private password.</p></section>{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth">
+
+    <div class="auth-icon">⌂</div>
+
+    <span class="eyebrow">ZAMZAM KARIM TOWER</span>
+
+    <h1>Record Management System</h1>
+
+    <p class="muted">
+        Welcome to Zamzam Karim Tower.
+        Please sign in to access your account.
+    </p>
+
+    <form method="post">
+
+        <label>
+            Username
+            <input
+                name="username"
+                autocomplete="username"
+                required
+                autofocus
+            >
+        </label>
+
+        <label>
+            Password
+            <input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            >
+        </label>
+
+        <button type="submit">
+            Sign in <span>→</span>
+        </button>
+
+    </form>
+
+    <a href="/forgot-password">Forgot password?</a>
+
+    <p class="auth-note">
+        Your password is securely hashed.
+        Administrators cannot view your private password.
+    </p>
+
+    <p class="auth-note" style="margin-top: 18px; font-size: 12px;">
+        Developed by Kamrul Hasan Ovi
+    </p>
+
+</section>
+{% endblock %}
