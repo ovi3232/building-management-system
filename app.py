@@ -5,12 +5,34 @@ from flask_sqlalchemy import SQLAlchemy
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
-BASE=os.path.abspath(os.path.dirname(__file__))
-app=Flask(__name__)
-app.config['SECRET_KEY']=os.environ.get('SECRET_KEY','CHANGE-ME-before-deployment-'+secrets.token_hex(16))
-app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///'+os.path.join(BASE,'building.db')
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS']=False
-db=SQLAlchemy(app); ph=PasswordHasher()
+BASE = os.path.abspath(os.path.dirname(__file__))
+app = Flask(__name__)
+
+database_url = os.environ.get('DATABASE_URL')
+secret_key = os.environ.get('SECRET_KEY')
+
+if database_url:
+    if not secret_key:
+        raise RuntimeError("SECRET_KEY must be configured in production.")
+
+    if database_url.startswith('postgres://'):
+        database_url = database_url.replace(
+            'postgres://', 'postgresql://', 1
+        )
+
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+else:
+    app.config['SQLALCHEMY_DATABASE_URI'] = (
+        'sqlite:///' + os.path.join(BASE, 'building.db')
+    )
+
+app.config['SECRET_KEY'] = (
+    secret_key or 'local-development-' + secrets.token_hex(16)
+)
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+ph = PasswordHasher()
 _schema_checked=False
 
 @app.before_request
